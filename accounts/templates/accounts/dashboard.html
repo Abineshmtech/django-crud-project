@@ -1,0 +1,9 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2><strong>Welcome, {{ request.user.username }}!</strong></h2>
+    <p>This is your dashboard.</p>
+    <a href="{% url 'profile' %}">Edit Profile</a>
+</div>
+{% endblock %}

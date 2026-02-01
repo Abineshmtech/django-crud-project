@@ -1,0 +1,30 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to My Website</h1>
+   
+</div>
+
+<style>
+    .hero{
+        height: calc(100vh - 70px); /* navbar height minus */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: #f4f6f9;   /* professional light background */
+        text-align: center;
+    }
+    .hero h1{
+        font-size: 42px;
+        font-weight: bold;
+        color: #222;
+        margin-bottom: 10px;
+    }
+    .hero p{
+        font-size: 18px;
+        color: #555;
+    }
+</style>
+{% endblock %}

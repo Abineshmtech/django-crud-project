@@ -1,0 +1,103 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Login</h2>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p class="link">
+            New user?
+            <a href="{% url 'register' %}">Create a new account</a>
+        </p>
+    </div>
+</div>
+
+<style>
+/* Page background */
+.auth-wrapper{
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: lightgreen;   /* professional light background */
+}
+
+/* Card */
+.auth-card{
+    width: 380px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+.auth-card h2{
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+/* Inputs */
+.auth-card input{
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.auth-card input:focus{
+    border-color: #2c3e50;
+    outline: none;
+}
+
+/* Button */
+.auth-card button{
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.auth-card button:hover{
+    background: #1f2f3d;
+}
+
+/* Error text */
+.error{
+    color: red;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* Bottom link */
+.link{
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.link a{
+    color: #2c3e50;
+    font-weight: bold;
+    text-decoration: none;
+}
+</style>
+{% endblock %}
