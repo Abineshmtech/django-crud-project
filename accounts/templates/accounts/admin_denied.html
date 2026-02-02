@@ -1,0 +1,9 @@
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+<div style="text-align:center; margin-top:100px;">
+    <h1 style="color:red;">⛔ Access Denied</h1>
+    <p>Only administrators can access this page.</p>
+    <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+</div>
+{% endblock %}

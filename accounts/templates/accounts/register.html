@@ -11,8 +11,28 @@
 
         <form method="post">
             {% csrf_token %}
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="password" name="password" placeholder="Password" required>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Username"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+
             <button type="submit">Create Account</button>
         </form>
 
@@ -24,17 +44,14 @@
 </div>
 
 <style>
-/* Outer background */
 .auth-wrapper{
     min-height: calc(100vh - 70px);
     display: flex;
     justify-content: center;
     align-items: center;
-    background:lightgreen;
-    
+    background: lightgreen;
 }
 
-/* Card box */
 .auth-card{
     width: 380px;
     background: #ffffff;
@@ -42,30 +59,20 @@
     border-radius: 10px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.12);
     text-align: center;
-    border: 1px solid #e0e0e0;
 }
 
 .auth-card h2{
     margin-bottom: 20px;
-    color: #2c3e50;
 }
 
-/* Inputs */
 .auth-card input{
     width: 100%;
     padding: 12px;
     margin: 10px 0;
     border: 1px solid #ccc;
     border-radius: 6px;
-    font-size: 14px;
 }
 
-.auth-card input:focus{
-    border-color: #2c3e50;
-    outline: none;
-}
-
-/* Button */
 .auth-card button{
     width: 100%;
     padding: 12px;
@@ -74,7 +81,6 @@
     color: white;
     border: none;
     border-radius: 6px;
-    font-size: 15px;
     cursor: pointer;
 }
 
@@ -82,23 +88,14 @@
     background: #1f2f3d;
 }
 
-/* Error */
 .error{
     color: red;
     font-size: 14px;
     margin-bottom: 10px;
 }
 
-/* Link */
 .link{
     margin-top: 15px;
-    font-size: 14px;
-}
-
-.link a{
-    color: #2c3e50;
-    font-weight: bold;
-    text-decoration: none;
 }
 </style>
-{% endblock %}s
+{% endblock %}
