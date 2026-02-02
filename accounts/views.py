@@ -93,3 +93,25 @@ def delete_user(request, user_id):
     user = get_object_or_404(User, id=user_id)
     user.delete()
     return redirect('admin_page')
+
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.response import Response
+from .serializers import UserSerializer
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def dashboard_api(request):
+    return Response({
+        "message": f"Welcome {request.user.username}",
+        "role": "Admin" if request.user.is_superuser else "User"
+    })
+
+
+@api_view(['GET'])
+@permission_classes([IsAdminUser])
+def admin_api(request):
+    users = User.objects.all()
+    serializer = UserSerializer(users, many=True)
+    return Response(serializer.data)
